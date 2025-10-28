@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBSE Class 10 Science Quiz</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #eef2f3;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  h2, h3, h4 {
+    text-align: center;
+    margin: 5px 0;
+  }
+  input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  .question {
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  label {
+    display: block;
+    margin: 5px 0;
+  }
+  .correct {
+    background-color: #c8e6c9; /* green */
+  }
+  .incorrect {
+    background-color: #ffcdd2; /* red */
+  }
+  button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+  .creator {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 13px;
+    color: #777;
+  }
+  .school {
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="school">BL. INDO PUBLIC SCHOOL AURANGABAD</div>
+  <h2>CBSE Class 10 – Science Quiz</h2>
+  <h4>Answer all 20 Questions</h4>
+
+  <form id="studentForm" onsubmit="return false;">
+    <label>Student Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label>Roll Number:</label>
+    <input type="text" id="roll" placeholder="Enter roll number" required>
+
+    <label>Section:</label>
+    <select id="section" required>
+      <option value="">Select Section</option>
+      <option>A</option><option>B</option><option>C</option><option>D</option>
+    </select>
+  </form>
+
+  <h3>Science Class 10 – Multiple Choice Questions</h3>
+  <form id="quizForm">
+    <div id="quiz"></div>
+    <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+  </form>
+
+  <div class="creator">Created by Rohit Kumar</div>
+</div>
+
+<script>
+const questions = [
+  { q: "1. The gas responsible for the greenhouse effect is:", options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Helium"], answer: "Carbon Dioxide" },
+  { q: "2. Which part of the plant conducts photosynthesis?", options: ["Root", "Stem", "Leaf", "Flower"], answer: "Leaf" },
+  { q: "3. The SI unit of electric current is:", options: ["Volt", "Ohm", "Ampere", "Coulomb"], answer: "Ampere" },
+  { q: "4. Acid turns blue litmus paper into:", options: ["Red", "Green", "Yellow", "No change"], answer: "Red" },
+  { q: "5. Which metal is most reactive?", options: ["Gold", "Potassium", "Copper", "Silver"], answer: "Potassium" },
+  { q: "6. The human heart has how many chambers?", options: ["2", "3", "4", "5"], answer: "4" },
+  { q: "7. Energy produced by burning coal is:", options: ["Solar", "Thermal", "Nuclear", "Hydro"], answer: "Thermal" },
+  { q: "8. Which acid is found in lemon?", options: ["Acetic acid", "Citric acid", "Sulphuric acid", "Hydrochloric acid"], answer: "Citric acid" },
+  { q: "9. Which planet is known as the Red Planet?", options: ["Venus", "Earth", "Mars", "Jupiter"], answer: "Mars" },
+  { q: "10. The process of loss of water from plants is called:", options: ["Transpiration", "Evaporation", "Condensation", "Osmosis"], answer: "Transpiration" },
+  { q: "11. What is the chemical formula of water?", options: ["H2O", "CO2", "NaCl", "O2"], answer: "H2O" },
+  { q: "12. Which mirror is used in rear view mirrors of cars?", options: ["Plane mirror", "Concave mirror", "Convex mirror", "Parabolic mirror"], answer: "Convex mirror" },
+  { q: "13. The energy of food is measured in:", options: ["Joules", "Calories", "Watts", "Ohms"], answer: "Calories" },
+  { q: "14. Which organ purifies blood in humans?", options: ["Heart", "Lungs", "Kidney", "Liver"], answer: "Kidney" },
+  { q: "15. The chemical name of common salt is:", options: ["NaOH", "NaCl", "KCl", "CaCO3"], answer: "NaCl" },
+  { q: "16. Which part of the eye controls the amount of light entering?", options: ["Retina", "Iris", "Lens", "Cornea"], answer: "Iris" },
+  { q: "17. Rusting of iron occurs due to:", options: ["Water and oxygen", "Heat", "Only oxygen", "Only water"], answer: "Water and oxygen" },
+  { q: "18. The process of converting solid directly to gas is:", options: ["Melting", "Evaporation", "Sublimation", "Condensation"], answer: "Sublimation" },
+  { q: "19. Which of the following is a renewable source of energy?", options: ["Coal", "Oil", "Wind", "Natural Gas"], answer: "Wind" },
+  { q: "20. Which organ in humans helps in breathing?", options: ["Heart", "Liver", "Lungs", "Kidney"], answer: "Lungs" }
+];
+
+const quizContainer = document.getElementById("quiz");
+questions.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `<p><b>${q.q}</b></p>` + q.options.map(opt =>
+    `<label><input type="radio" name="q${i}" value="${opt}"> ${opt}</label>`
+  ).join("");
+  quizContainer.appendChild(div);
+});
+
+function checkAnswers() {
+  const name = document.getElementById("name").value.trim();
+  const roll = document.getElementById("roll").value.trim();
+  const section = document.getElementById("section").value;
+
+  if (!/^[A-Za-z\s]+$/.test(name)) {
+    alert("Name must contain only letters!");
+    return;
+  }
+  if (!/^[0-9]+$/.test(roll)) {
+    alert("Roll number must contain only digits!");
+    return;
+  }
+  if (section === "") {
+    alert("Please select a section!");
+    return;
+  }
+
+  let score = 0;
+
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const div = quizContainer.children[i];
+    div.classList.remove("correct", "incorrect");
+
+    if (selected) {
+      if (selected.value === q.answer) {
+        div.classList.add("correct");
+        score++;
+      } else {
+        div.classList.add("incorrect");
+      }
+    }
+  });
+
+  alert(`School: BL. INDO PUBLIC SCHOOL AURANGABAD\nExam: CBSE Class 10 - Science\nName: ${name}\nRoll No: ${roll}\nSection: ${section}\n\nYour Score: ${score}/20`);
+}
+</script>
+</body>
+</html>
